@@ -1,0 +1,182 @@
+Log file created at: 2026/08/08 14:12:47
+Running on machine: ubuntu
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0808 14:12:47.464215  5989 glog_utils.hpp:139] No old log files to prune (keep per level = 20).
+I0808 14:12:47.464546  5989 ros_interface.cc:40] [接口] ROS2 接口初始化中...
+I0808 14:12:47.468385  5989 yaml_helper.hpp:64] YAML Key:  lidar_topic = /livox/lidar
+I0808 14:12:47.468418  5989 yaml_helper.hpp:64] YAML Key:  sensor_type = LIO
+W0808 14:12:47.468432  5989 yaml_helper.hpp:75] Key not found: redundancy, returning default: false
+I0808 14:12:47.468667  5989 yaml_helper.hpp:64] YAML Key:  imu_topic = /livox/imu
+I0808 14:12:47.469285  5989 yaml_helper.hpp:64] YAML Key:  sensor_type = LIO
+I0808 14:12:47.469296  5989 KILO.cc:63] [前端] 传感器模式 = LIO
+W0808 14:12:47.469307  5989 yaml_helper.hpp:75] Key not found: vel_process_cov, returning default: 20
+W0808 14:12:47.469352  5989 yaml_helper.hpp:75] Key not found: imu_acc_process_cov, returning default: 500
+W0808 14:12:47.469372  5989 yaml_helper.hpp:75] Key not found: imu_gyr_process_cov, returning default: 1000
+W0808 14:12:47.469388  5989 yaml_helper.hpp:75] Key not found: acc_bias_process_cov, returning default: 0.001
+W0808 14:12:47.469404  5989 yaml_helper.hpp:75] Key not found: gyr_bias_process_cov, returning default: 0.001
+I0808 14:12:47.469448  5989 yaml_helper.hpp:64] YAML Key:  imu_acc_meas_noise = 0.1
+I0808 14:12:47.469465  5989 yaml_helper.hpp:64] YAML Key:  imu_gyr_meas_noise = 0.01
+I0808 14:12:47.469480  5989 yaml_helper.hpp:80] YAML Key: p2plane_kernel_threshold = 3
+I0808 14:12:47.469496  5989 yaml_helper.hpp:80] YAML Key: ndt_kernel_threshold = 5
+W0808 14:12:47.469506  5989 yaml_helper.hpp:75] Key not found: two_step_lidar_eskf, returning default: true
+I0808 14:12:47.469524  5989 yaml_helper.hpp:80] YAML Key: p2plane_enable = true
+I0808 14:12:47.469532  5989 yaml_helper.hpp:80] YAML Key: ndt_enable = true
+W0808 14:12:47.469542  5989 yaml_helper.hpp:75] Key not found: use_state_covariance_for_lidar_points, returning default: true
+I0808 14:12:47.469561  5989 yaml_helper.hpp:80] YAML Key: ieskf_max_iterations = 3
+I0808 14:12:47.469619  5989 yaml_helper.hpp:80] YAML Key: gravity = 9.81
+I0808 14:12:47.469628  5989 yaml_helper.hpp:80] YAML Key: init_type = 2
+I0808 14:12:47.469646  5989 yaml_helper.hpp:64] YAML Key:  dept_err = 0.04
+I0808 14:12:47.469658  5989 yaml_helper.hpp:64] YAML Key:  beam_err = 0.1
+I0808 14:12:47.469668  5989 yaml_helper.hpp:64] YAML Key:  voxel_size = 0.5
+I0808 14:12:47.469683  5989 yaml_helper.hpp:80] YAML Key: capacity = 300000
+I0808 14:12:47.469692  5989 yaml_helper.hpp:80] YAML Key: nearby_type = 0
+I0808 14:12:47.469700  5989 yaml_helper.hpp:80] YAML Key: voxel_max_num = 50
+I0808 14:12:47.469710  5989 yaml_helper.hpp:80] YAML Key: planar_ratio = 0.1
+I0808 14:12:47.469720  5989 yaml_helper.hpp:80] YAML Key: planar_thickness = 0.1
+I0808 14:12:47.469730  5989 yaml_helper.hpp:80] YAML Key: ndt_min_points = 5
+W0808 14:12:47.469739  5989 yaml_helper.hpp:75] Key not found: ndt_jitter, returning default: 1e-06
+W0808 14:12:47.469758  5989 yaml_helper.hpp:75] Key not found: ndt_eigenvalue_regularization, returning default: true
+W0808 14:12:47.469771  5989 yaml_helper.hpp:75] Key not found: ndt_min_eigenvalue, returning default: 1e-06
+W0808 14:12:47.469787  5989 yaml_helper.hpp:75] Key not found: ndt_max_condition, returning default: 1000
+I0808 14:12:47.469852  5989 yaml_helper.hpp:64] YAML Key:  extrinsic_T = [-0.011, -0.02329, 0.04412]
+I0808 14:12:47.469873  5989 yaml_helper.hpp:64] YAML Key:  extrinsic_R = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+I0808 14:12:47.469894  5989 yaml_helper.hpp:80] YAML Key: z_meas_noise = 0.2
+I0808 14:12:47.469903  5989 yaml_helper.hpp:64] YAML Key:  voxel_grid_resolution = 0.5
+I0808 14:12:47.469913  5989 yaml_helper.hpp:80] YAML Key: voxel_grid_mode = 1
+I0808 14:12:47.469919  5989 yaml_helper.hpp:80] YAML Key: voxel_grid_target_num = 3000
+I0808 14:12:47.469928  5989 yaml_helper.hpp:80] YAML Key: voxel_grid_overshoot = 1.5
+W0808 14:12:47.469939  5989 yaml_helper.hpp:75] Key not found: localization_enable, returning default: false
+I0808 14:12:47.470494  5989 yaml_helper.hpp:80] YAML Key: kf_trans_threshold = 0.3
+I0808 14:12:47.470511  5989 yaml_helper.hpp:80] YAML Key: kf_degree_threshold = 10
+I0808 14:12:47.470523  5989 yaml_helper.hpp:80] YAML Key: kf_max_num_submap = 20
+I0808 14:12:47.470556  5989 yaml_helper.hpp:80] YAML Key: kf_max_dist_submap = 5
+W0808 14:12:47.470568  5989 yaml_helper.hpp:75] Key not found: submap_idle_finish_timeout, returning default: 1
+I0808 14:12:47.470582  5989 yaml_helper.hpp:80] YAML Key: result_dir = /home/ict01/sam_slam/map/pcd/output
+W0808 14:12:47.470593  5989 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+W0808 14:12:47.474318  5989 yaml_helper.hpp:75] Key not found: factor_graph_max_iterations, returning default: 100
+W0808 14:12:47.474388  5989 yaml_helper.hpp:75] Key not found: odom_near_trans_sigma, returning default: 0.1
+W0808 14:12:47.474417  5989 yaml_helper.hpp:75] Key not found: odom_near_rot_sigma_deg, returning default: 5
+W0808 14:12:47.474433  5989 yaml_helper.hpp:75] Key not found: odom_next_trans_sigma_multiplier, returning default: 2
+W0808 14:12:47.474447  5989 yaml_helper.hpp:75] Key not found: odom_next_rot_sigma_multiplier, returning default: 2
+W0808 14:12:47.474462  5989 yaml_helper.hpp:75] Key not found: loopclosure_trans_sigma_multiplier, returning default: 10
+W0808 14:12:47.474476  5989 yaml_helper.hpp:75] Key not found: loopclosure_rot_sigma_multiplier, returning default: 4
+W0808 14:12:47.474490  5989 yaml_helper.hpp:75] Key not found: loopclosure_loss_scale, returning default: 3
+I0808 14:12:47.474499  5989 factor_graph.cc:38] [因子图] 因子图已构建
+I0808 14:12:47.474551  5989 yaml_helper.hpp:80] YAML Key: loop_closure_enable = true
+I0808 14:12:47.475100  5989 yaml_helper.hpp:80] YAML Key: loop_search_radius = 10
+I0808 14:12:47.475124  5989 yaml_helper.hpp:80] YAML Key: loop_min_id_separation = 50
+I0808 14:12:47.475136  5989 yaml_helper.hpp:80] YAML Key: loop_icp_max_corr_dist = 4
+W0808 14:12:47.475148  5989 yaml_helper.hpp:75] Key not found: loop_icp_inlier_dist_threshold, returning default: 0.5
+I0808 14:12:47.475171  5989 yaml_helper.hpp:80] YAML Key: loop_icp_max_iterations = 20
+I0808 14:12:47.475184  5989 yaml_helper.hpp:80] YAML Key: loop_icp_fitness_threshold = 0.7
+W0808 14:12:47.475195  5989 yaml_helper.hpp:75] Key not found: loop_icp_num_threads, returning default: 2
+I0808 14:12:47.475212  5989 yaml_helper.hpp:80] YAML Key: loop_verify_max_attempts = 1
+I0808 14:12:47.475224  5989 yaml_helper.hpp:80] YAML Key: loop_kiss_matcher_enabled = false
+I0808 14:12:47.475236  5989 yaml_helper.hpp:80] YAML Key: loop_kiss_inliers_threshold = 40
+I0808 14:12:47.475247  5989 yaml_helper.hpp:80] YAML Key: loop_kiss_refine_min_id_gap = 100
+I0808 14:12:47.475258  5989 yaml_helper.hpp:80] YAML Key: loop_kiss_use_quatro = true
+W0808 14:12:47.475267  5989 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+I0808 14:12:47.475277  5989 yaml_helper.hpp:80] YAML Key: result_dir = /home/ict01/sam_slam/map/pcd/output
+I0808 14:12:47.475672  5989 yaml_helper.hpp:80] YAML Key: min_range = 0.7
+I0808 14:12:47.475692  5989 yaml_helper.hpp:80] YAML Key: max_range = 150
+I0808 14:12:47.475703  5989 yaml_helper.hpp:80] YAML Key: filter_num = 1
+I0808 14:12:47.475713  5989 yaml_helper.hpp:64] YAML Key:  time_scale = 1
+I0808 14:12:47.475720  5989 yaml_helper.hpp:64] YAML Key:  lidar_type = 6
+I0808 14:12:47.475724  5989 lidar_processing.cc:5] [预处理] LiDAR 预处理模块初始化完成，类型=6 最小距离=0.7m 最大距离=150m
+I0808 14:12:47.475732  5989 yaml_helper.hpp:80] YAML Key: auto_save_map = true
+I0808 14:12:47.475737  5989 yaml_helper.hpp:80] YAML Key: auto_save_map_path = /home/ict01/sam_slam/map/pcd/leg
+I0808 14:12:47.475744  5989 yaml_helper.hpp:80] YAML Key: result_dir = /home/ict01/sam_slam/map/pcd/output
+W0808 14:12:47.475760  5989 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+I0808 14:12:47.475777  5989 ros_interface.cc:102] [接口] 自动保存已启用，退出时将导出到: /home/ict01/sam_slam/map/pcd/leg
+I0808 14:12:47.475790  5989 yaml_helper.hpp:80] YAML Key: pub_cloud_enable = true
+I0808 14:12:47.475801  5989 yaml_helper.hpp:80] YAML Key: pub_path_enable = true
+I0808 14:12:47.475836  5989 yaml_helper.hpp:80] YAML Key: pub_viz_enable = true
+I0808 14:12:47.485893  6017 ros_interface.cc:188] [接口] LiDAR 数据接收线程启动
+I0808 14:12:47.591444  6024 ros_interface.cc:193] IMU Loop Begin
+I0808 14:12:47.691637  5989 hybrid_lio_node_ros2.cc:50] [节点] Leg KILO 建图节点启动
+I0808 14:12:54.468240  5989 KILO.cc:645] [前端] 收到首帧数据，开始建图初始化，原始点数=15408, 降采样后点数=3830
+I0808 14:12:54.475122  5989 KILO.cc:661] [前端] 重力向量初始化完成:  0.000  0.000 -9.810
+I0808 14:12:54.475252  5989 KILO.cc:662] [前端] IMU 陀螺仪零偏初始化完成: -0.0113436 -0.0123478 0.00829254
+I0808 14:12:54.475267  5989 KILO.cc:663] [前端] 建图初始化成功，已插入初始地图，开始正式定位建图
+I0808 14:12:54.475272  5989 KILO.cc:670] [前端] Z 约束参考高度: 0
+I0808 14:13:17.892110  6016 backend.cc:175] [后端] 子地图 0 已完成（共 1 个，帧数: 16）
+I0808 14:13:17.892541  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 0，最终代价: 0
+I0808 14:13:21.135860  6016 backend.cc:175] [后端] 子地图 1 已完成（共 2 个，帧数: 17）
+I0808 14:13:21.136524  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 6.97084e-29
+I0808 14:13:24.058755  6016 backend.cc:175] [后端] 子地图 2 已完成（共 3 个，帧数: 17）
+I0808 14:13:24.059100  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 1.85583e-24
+I0808 14:13:26.944432  6016 backend.cc:175] [后端] 子地图 3 已完成（共 4 个，帧数: 17）
+I0808 14:13:26.944754  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 5.99206e-24
+I0808 14:13:29.500696  6016 backend.cc:175] [后端] 子地图 4 已完成（共 5 个，帧数: 16）
+I0808 14:13:29.501027  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 1.0335e-23
+I0808 14:13:32.061813  6016 backend.cc:175] [后端] 子地图 5 已完成（共 6 个，帧数: 16）
+I0808 14:13:32.062215  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 1.47731e-23
+I0808 14:13:34.621528  6016 backend.cc:175] [后端] 子地图 6 已完成（共 7 个，帧数: 16）
+I0808 14:13:34.621929  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 2.05777e-23
+I0808 14:13:37.018190  6016 backend.cc:175] [后端] 子地图 7 已完成（共 8 个，帧数: 15）
+I0808 14:13:37.018700  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 2.75388e-23
+I0808 14:13:39.497242  6016 backend.cc:175] [后端] 子地图 8 已完成（共 9 个，帧数: 16）
+I0808 14:13:39.497720  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 3.37073e-23
+I0808 14:13:41.853657  6016 backend.cc:175] [后端] 子地图 9 已完成（共 10 个，帧数: 15）
+I0808 14:13:41.854147  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 4.05773e-23
+I0808 14:13:44.218979  6016 backend.cc:175] [后端] 子地图 10 已完成（共 11 个，帧数: 15）
+I0808 14:13:44.219630  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 4.80175e-23
+I0808 14:13:46.828457  6016 backend.cc:175] [后端] 子地图 11 已完成（共 12 个，帧数: 17）
+I0808 14:13:46.829023  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 1，最终代价: 5.451e-23
+I0808 14:13:49.229247  6016 backend.cc:175] [后端] 子地图 12 已完成（共 13 个，帧数: 16）
+I0808 14:13:49.229957  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 3.94323e-25
+I0808 14:13:51.547711  6016 backend.cc:175] [后端] 子地图 13 已完成（共 14 个，帧数: 17）
+I0808 14:13:51.548862  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 4.7693e-25
+I0808 14:13:53.825323  6016 backend.cc:175] [后端] 子地图 14 已完成（共 15 个，帧数: 16）
+I0808 14:13:53.826012  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 4.82067e-25
+I0808 14:13:56.105949  6016 backend.cc:175] [后端] 子地图 15 已完成（共 16 个，帧数: 16）
+I0808 14:13:56.107016  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 5.67178e-25
+I0808 14:13:58.306459  6016 backend.cc:175] [后端] 子地图 16 已完成（共 17 个，帧数: 17）
+I0808 14:13:58.307643  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 5.88459e-25
+I0808 14:14:00.504195  6016 backend.cc:175] [后端] 子地图 17 已完成（共 18 个，帧数: 17）
+I0808 14:14:00.505322  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 5.93574e-25
+I0808 14:14:02.669438  6016 backend.cc:175] [后端] 子地图 18 已完成（共 19 个，帧数: 17）
+I0808 14:14:02.670516  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 5.89696e-25
+I0808 14:14:04.748732  6016 backend.cc:175] [后端] 子地图 19 已完成（共 20 个，帧数: 17）
+I0808 14:14:04.750799  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 5.97968e-25
+I0808 14:14:06.987694  6016 backend.cc:175] [后端] 子地图 20 已完成（共 21 个，帧数: 16）
+I0808 14:14:06.989338  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 6.02619e-25
+I0808 14:14:09.282564  6016 backend.cc:175] [后端] 子地图 21 已完成（共 22 个，帧数: 17）
+I0808 14:14:09.283771  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 6.13275e-25
+I0808 14:14:11.911206  6016 backend.cc:175] [后端] 子地图 22 已完成（共 23 个，帧数: 16）
+I0808 14:14:11.912591  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 6.1294e-25
+I0808 14:14:16.147336  6016 backend.cc:175] [后端] 子地图 23 已完成（共 24 个，帧数: 17）
+I0808 14:14:16.148701  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 6.20346e-25
+I0808 14:14:19.062354  6016 backend.cc:175] [后端] 子地图 24 已完成（共 25 个，帧数: 17）
+I0808 14:14:19.063810  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 6.80189e-25
+I0808 14:14:21.619371  6016 backend.cc:175] [后端] 子地图 25 已完成（共 26 个，帧数: 16）
+I0808 14:14:21.621043  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 7.14612e-25
+I0808 14:14:23.239310  6016 backend.cc:175] [后端] 子地图 26 已完成（共 27 个，帧数: 4）
+I0808 14:14:23.240432  6016 factor_graph.cc:117] [因子图] 优化完成，迭代次数: 2，最终代价: 7.38583e-25
+I0808 14:14:24.793780  5989 ros_interface.cc:242] Lidar thread stopped
+I0808 14:14:24.793853  5989 ros_interface.cc:246] IMU thread stopped
+I0808 14:14:24.823341  5989 ros_interface.cc:274] Backend stopped
+I0808 14:14:24.823418  5989 ros_interface.cc:532] [保存] 节点退出，开始自动导出 SLAM 结果...
+I0808 14:14:24.823436  5989 slam_result_saver.cc:197] [保存] 开始导出 SLAM 结果到: /home/ict01/sam_slam/map/pcd/leg
+I0808 14:14:24.839774  5989 yaml_helper.hpp:64] YAML Key:  extrinsic_T = [-0.011, -0.02329, 0.04412]
+I0808 14:14:24.839877  5989 yaml_helper.hpp:64] YAML Key:  extrinsic_R = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+W0808 14:14:25.581732  5989 yaml_helper.hpp:75] Key not found: odom_near_factor_weight, returning default: 30
+W0808 14:14:25.581828  5989 yaml_helper.hpp:75] Key not found: odom_next_factor_weight, returning default: 15
+W0808 14:14:25.581851  5989 yaml_helper.hpp:75] Key not found: loopclosure_factor_weight, returning default: 50
+W0808 14:14:25.581868  5989 yaml_helper.hpp:75] Key not found: loopclosure_loss_scale, returning default: 5
+I0808 14:14:25.582142  5989 slam_result_saver.cc:209] [保存] SLAM 结果导出完成，共导出 10 项
+I0808 14:14:25.582188  5989 ros_interface.cc:45] [接口] ROS2 接口正在销毁...
+I0808 14:14:25.582252  5989 backend.cc:41] [后端] 后端已销毁
+I0808 14:14:25.582263  5989 factor_graph.cc:41] [因子图] 因子图已销毁
+I0808 14:14:26.017449  5989 lidar_processing.cc:12] [预处理] LiDAR 预处理模块已销毁
+I0808 14:14:26.019536  5989 hybrid_lio_node_ros2.cc:67] [节点] ROS 接口已销毁
+I0808 14:14:26.019568  5989 hybrid_lio_node_ros2.cc:68] [节点] Leg KILO 建图节点退出
+I0808 14:14:26.019573  5989 timer_utils.hpp:66] ===== Every Component Average Time =====
+I0808 14:14:26.019578  5989 timer_utils.hpp:70] Lidar Processing average time : 1.05315 ms
+I0808 14:14:26.019594  5989 timer_utils.hpp:70] Downsampling average time : 0.758238 ms
+I0808 14:14:26.019599  5989 timer_utils.hpp:70] State predict/update - 1st average time : 11.2758 ms
+I0808 14:14:26.019604  5989 timer_utils.hpp:70] Backpropagate average time : 0.352801 ms
+I0808 14:14:26.019608  5989 timer_utils.hpp:70] State predict/update - 2nd average time : 6.90389 ms
+I0808 14:14:26.019613  5989 timer_utils.hpp:70] FactorGraph Optimize:  average time : 0.799176 ms
+I0808 14:14:26.019615  5989 timer_utils.hpp:70] SLAM Result Recorder:  average time : 0.015277 ms
+I0808 14:14:26.019619  5989 timer_utils.hpp:72] ======================================

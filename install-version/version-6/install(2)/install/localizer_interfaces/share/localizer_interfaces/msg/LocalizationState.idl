@@ -1,0 +1,28 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from localizer_interfaces/msg/LocalizationState.msg
+// generated code does not contain a copyright notice
+
+
+module localizer_interfaces {
+  module msg {
+    module LocalizationState_Constants {
+      @verbatim (language="comment", text=
+        "准备定位（地图加载中）")
+      const int8 READY = 0;
+      @verbatim (language="comment", text=
+        "定位失败（等待初始位姿）")
+      const int8 LOCALIZATION_FAILED = 1;
+      @verbatim (language="comment", text=
+        "定位中（正在 ICP 配准）")
+      const int8 LOCALIZING = 2;
+      @verbatim (language="comment", text=
+        "定位成功（跟踪中）")
+      const int8 LOCALIZED = 3;
+    };
+    @verbatim (language="comment", text=
+      "定位状态消息（用于 Topic 发布）")
+    struct LocalizationState {
+      int8 state;
+    };
+  };
+};

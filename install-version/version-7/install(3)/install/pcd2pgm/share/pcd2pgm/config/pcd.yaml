@@ -1,0 +1,31 @@
+/pcd2pgm:
+  ros__parameters:
+    # ===== 输入 =====
+    file_directory: /home/ros/ins/mid360/map/pcd/
+    file_name: GlobalMap
+
+    # ===== 触发话题 =====
+    # 发布 std_msgs/Bool data: true 到此话题，触发一次转换
+    trigger_topic: /pcd2pgm_trigger
+
+    # ===== 输出路径 =====
+    output_pgm_path: /home/ros/ins/mid360/map/pgm/map.pgm
+    output_yaml_path: /home/ros/ins/mid360/map/pgm/map.yaml
+    output_gnss_yaml_path: /home/ros/ins/mid360/map/pgm/map_gnss.yaml
+
+
+    # ===== 滤波参数 =====
+    flag_pass_through: false    # false=保留Z范围内的点；true=排除Z范围内的点
+    map_resolution: 0.1
+    thre_radius: 0.3            # 半径离群点滤波搜索半径（米）
+    thre_z_max: 5.0             # Z上限：排除树木等高层点
+    thre_z_min: 0.0             # Z下限：保留地面和车身，不分割
+    thres_point_count: 2        # 半径内最少邻居数，少于视为噪点
+
+    use_sim_time: false
+    
+     # ===== GNSS 对齐（可选） =====
+    # true: 自动用 transform_params_file 将 map.yaml 对齐到 GNSS 坐标系，写到 output_gnss_yaml_path
+    # false: 只输出局部坐标的 map.pgm + map.yaml
+    enable_gnss_align: false
+    transform_params_file: /home/ros/桌面/slam_gps_transform_params.yaml

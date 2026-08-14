@@ -1,0 +1,82 @@
+# 话题
+lidar_topic: /livox/lidar        ## LiDAR 话题（Mid360 标准 PointCloud2）
+imu_topic: /livox/imu            ## IMU 话题
+
+# 传感器模式
+sensor_type: LIO                 ## LO: 纯雷达, LIO: 雷达+IMU, KILO: 雷达+运动学+IMU
+
+# 退出时自动保存地图
+auto_save_map: true             ## 节点关闭时保存全局地图(pcd)+子图(pcd)+轨迹
+auto_save_map_path: "/home/ros/ins/mid360/map/leg"           ## 保存路径，auto_save_map 为 true 时必填
+result_dir: "/home/ros/ins/mid360/output"      ## 中间结果根目录（不能在 auto_save_map_path 之内，否则导出被拒）
+
+# 初始化（启动时需保持静止）
+gravity: 9.81
+init_type: 2                     ## 1: 单位阵(R=I, g=imu均值); 2: 重力对齐(R 将加速度对齐到世界系重力, g=[0,0,-G])
+
+# 外参: LiDAR 到 IMU 的刚体变换 (T_I_L)
+# 含义: LiDAR 坐标系在 IMU 坐标系下的表示
+extrinsic_T: [ -0.011, -0.02329, 0.04412 ]
+extrinsic_R: [ 1, 0, 0,
+                0, 1, 0,
+                0, 0, 1]
+
+# LiDAR 通用参数
+lidar_type: 6                    ## Velodyne: 1, Ouster: 2, Pandar: 3, KITTI: 4, Livox 自定义: 5, Mid360 PointCloud2: 6
+time_scale: 1                    ## MID360_PC2 模式下不使用（时间戳字段已是秒）
+min_range: 0.7                   ## 有效点最小距离 [m]
+max_range: 150.0                 ## 有效点最大距离 [m]
+filter_num: 1                    ## 滤波点数
+voxel_grid_resolution: 0.5       ## 体素网格降采样分辨率 [m]
+voxel_grid_mode: 1               ## 0: 中位数代表, 1: 每体素随机采样
+voxel_grid_target_num: 3000      ## 体素降采样目标点数（仅 RandomPerVoxelQuota 模式）
+voxel_grid_overshoot: 1.5        ## RandomPerVoxelQuota 模式超采样系数
+
+# 体素地图
+ndt_enable: true                 ## 启用 NDT 残差
+p2plane_enable: true             ## 启用点到面残差
+voxel_size: 0.5                  ## 体素分辨率 [m]
+beam_err: 0.1                    ## 雷达波束角度误差
+dept_err: 0.04                   ## 雷达测距深度误差
+voxel_max_num: 50                ## 每个体素最大点数
+planar_ratio: 0.1                ## 平面检测最小特征值比例
+planar_thickness: 0.1            ## 平面检测厚度阈值 [m]
+nearby_type: 0                   ## 最近邻搜索范围: 0: 中心体素; 1: 邻近 7 体素; 2: 邻近 27 体素
+capacity: 300000                 ## 体素地图最大体素数
+ndt_min_points: 5                ## NDT 残差体素最小点数
+
+# 后端
+kf_trans_threshold: 0.3          ## 关键帧平移阈值 [m]
+kf_degree_threshold: 10.0        ## 关键帧旋转阈值 [deg]
+kf_max_num_submap: 20            ## 每子图最大关键帧数
+kf_max_dist_submap: 5.0          ## 子图首尾帧最大距离 [m]
+
+# 回环检测
+loop_closure_enable: true        ## 是否启用回环检测
+loop_search_radius: 10.0         ## 回环候选搜索半径 [m]
+loop_min_id_separation: 50       ## 候选子图最小 ID 间隔
+loop_icp_max_corr_dist: 4.0      ## SMALL-ICP 最大匹配距离 [m]
+loop_icp_max_iterations: 20      ## SMALL-ICP 最大迭代次数
+loop_icp_fitness_threshold: 0.7  ## ICP 验证最小内点比例
+loop_verify_max_attempts: 1      ## 每候选最大验证次数
+loop_kiss_matcher_enabled: false ## 是否使用 KISS-Matcher 验证回环
+loop_kiss_refine_min_id_gap: 100 ## KISS 精配准最小 ID 间隔
+loop_kiss_inliers_threshold: 40  ## KISS-Matcher 回环接受最小内点数
+loop_kiss_use_quatro: true       ## 地面机器人数据集推荐开启
+
+# Z 轴容差（2D 地面机器人: 超出此范围时截断 Z 漂移）
+z_meas_noise: 0.05                ## [m] Z 容差窗口, 正常地面起伏约 0.05m, 设为 1000 关闭
+
+# ESKF 协方差/噪声
+enable_second_step_eskf: true    ## 两步 ESKF（雷达更新两次）
+ieskf_max_iterations: 3          ## 迭代 ESKF 雷达更新最大迭代次数
+
+# 可视化发布开关（false 节省序列化开销）
+pub_cloud_enable: true            ## /cloud_registered + /cloud_registered_body
+pub_path_enable: true             ## /path
+pub_viz_enable: true              ## /optimized_path + /optimized_odom + /loop_closure_edges + /optimized_cloud
+
+imu_acc_meas_noise: 0.1          ## 加速度计量测噪声
+imu_gyr_meas_noise: 0.01         ## 陀螺仪量测噪声
+p2plane_kernel_threshold: 3.0    ## 点到面核阈值
+ndt_kernel_threshold: 5.0        ## NDT 核阈值

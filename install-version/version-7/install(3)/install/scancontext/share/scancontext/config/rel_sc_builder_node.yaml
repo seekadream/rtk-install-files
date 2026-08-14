@@ -1,0 +1,16 @@
+rel_sc_builder_node:
+  ros__parameters:
+    # LIO-RF 话题配置
+    trajectory_topic: "/liorf/mapping/trajectory"  # PointCloud2, intensity=keyframe_id
+    path_topic: "/liorf/mapping/path"              # nav_msgs::Path, 回环后全局一致的轨迹
+    pointcloud_topic: "/livox/lidar"               # 原始点云
+
+    # 数据库配置
+    database_dir: "/home/ros/ins/mid360/sc/"
+
+    # 回环检测配置
+    update_check_interval: 1.0          # 检查更新间隔（秒）
+    position_change_threshold: 0.1      # 位置变化阈值（米），超过判定为回环触发
+    
+    # 描述子生成频率控制
+    keyframe_skip: 4                    # 每N个关键帧生成一次描述子（1=全部生成，4=每4个生成1次）

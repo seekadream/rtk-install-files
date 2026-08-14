@@ -1,0 +1,4 @@
+Log file created at: 2026/08/07 17:14:18
+Running on machine: ubuntu
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+E0807 17:14:18.532603 220561 slam_result_saver.cc:215] [保存] SLAM 结果导出失败: Failed to create directory: /home/ros/ins/mid360/map/leg, error: Permission denied

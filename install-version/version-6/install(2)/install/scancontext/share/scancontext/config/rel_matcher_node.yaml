@@ -1,0 +1,19 @@
+rel_matcher_node:
+  ros__parameters:
+    # 话题
+    pointcloud_topic: "/livox/lidar"
+    relocalization_topic: "/relocalization"
+    gps_fix_topic: "/gps/fix"
+    heading_topic: "/heading_deg"
+
+    # 数据库
+    database_yaml: "/home/ros/ins/mid360/sc/scancontext_db.yaml"
+
+    # GPS重定位参数
+    gps_alignment_json: "/home/ros/ins/mid360/map/json/gps_lio_alignment.json"
+    gps_cache_timeout: 5.0  # GPS数据缓存超时（秒），超过则认为数据过期
+
+    # 匹配参数
+    max_matching_attempts: 3   # 最大匹配尝试次数，超过则停止
+    min_matching_count: 2       # 同一位置匹配成功次数阈值，达到则发布位姿
+    match_dist_threshold: 0.65  # 匹配距离阈值，低于此值视为匹配成功

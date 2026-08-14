@@ -1,0 +1,4 @@
+auto_reloc_node:
+  ros__parameters:
+    # 状态检查间隔（秒），每隔此时间检查 /localization_status 是否已 LOCALIZED
+    check_interval_s: 15

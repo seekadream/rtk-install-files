@@ -1,0 +1,31 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from localizer_interfaces/srv/GetLocalizationStatus.srv
+// generated code does not contain a copyright notice
+
+
+module localizer_interfaces {
+  module srv {
+    @verbatim (language="comment", text=
+      "查询定位状态服务")
+    struct GetLocalizationStatus_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+    module GetLocalizationStatus_Response_Constants {
+      @verbatim (language="comment", text=
+        "准备定位")
+      const int8 READY = 0;
+      @verbatim (language="comment", text=
+        "定位失败")
+      const int8 LOCALIZATION_FAILED = 1;
+      @verbatim (language="comment", text=
+        "定位中")
+      const int8 LOCALIZING = 2;
+      @verbatim (language="comment", text=
+        "定位成功")
+      const int8 LOCALIZED = 3;
+    };
+    struct GetLocalizationStatus_Response {
+      int8 state;
+    };
+  };
+};

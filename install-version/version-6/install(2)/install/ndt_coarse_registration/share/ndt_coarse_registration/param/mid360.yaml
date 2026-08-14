@@ -1,0 +1,33 @@
+/**:
+    ros__parameters:
+      score_threshold: 0.18                # 精配准命中阈值（fitness < 该值判定匹配成功）
+      ndt_resolution: 1.0                  # 精配准 NDT 体素分辨率（米），越小越精细但越慢
+      ndt_step_size: 0.1                   # NDT 牛顿优化搜索步长（米）
+      ndt_num_threads: 4                   # NDT 并行计算线程数（0=使用系统最大线程）
+      ndt_max_iterations: 20               # 精配准 NDT 单次最大迭代次数
+      transform_epsilon: 0.01              # NDT 收敛判据（相邻两次变换差小于该值即收敛）
+      voxel_leaf_size: 0.2                 # 输入点云与精细地图的降采样体素尺寸（米）
+      coarse_map_voxel_size: 0.6           # 粗地图体素尺寸（应大于 voxel_leaf_size，用于快速粗搜索）
+      scan_max_range: 60.0                 # 点云有效距离上限（米），超出该范围的点被剔除
+      scan_min_range: 1.0                  # 点云有效距离下限（米），近于该范围的点被剔除
+      use_pcd_map: true                    # 是否从 PCD 文件加载地图（false 则订阅地图话题）
+      map_path: "/home/ros/ins/mid360/map/pcd/GlobalMap.pcd"   # PCD 地图文件绝对路径
+
+      cloud_topic: "livox/lidar"           # 雷达点云话题名（PointCloud2格式）
+
+      publish_cloud: false                 # 是否发布粗地图点云（true=发布到 ndt_coarse_map，false=不发布）
+
+      # 重定位搜索参数（以 initialpose 给定位置为中心）
+      reloc_xy_range: 5.0                  # 平移搜索范围（位置误差 3-5m + 余量）
+      reloc_max_attempts: 30               # 平移四叉树最大配准次数上限
+      reloc_yaw_steps: 36                  # 均匀暴力兜底步数 (36=每10°一步)，仅 reloc_use_adaptive_search=false 时生效
+
+      # 自适应分层搜索参数（推荐，朝向先验误差 ±90° 内命中率高）
+      reloc_use_adaptive_search: true      # 启用自适应分层搜索
+      reloc_yaw_prior_range: 90.0          # 第一层：以先验朝向为中心的搜索窗口（度）
+      reloc_yaw_prior_steps: 9             # 第一层：窗口内粗扫采样数
+      reloc_coarse_resolution: 2.0         # 粗搜索 NDT 分辨率（米）
+      reloc_coarse_iterations: 8           # 粗搜索 NDT 迭代次数
+      reloc_coarse_score_threshold: 0.1    # 粗阶段命中阈值(<0.1 直接输出结果)
+      reloc_fine_yaw_steps: 5              # 精化阶段：角度采样数
+      reloc_fine_yaw_range: 20.0           # 精化阶段：搜索范围（度）

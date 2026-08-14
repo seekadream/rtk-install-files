@@ -1,0 +1,6 @@
+msg/LocalizationState.idl
+msg/LocalizationState.msg
+srv/GetLocalizationStatus.idl
+srv/GetLocalizationStatus.srv
+srv/GetLocalizationStatus_Request.msg
+srv/GetLocalizationStatus_Response.msg

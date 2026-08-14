@@ -1,0 +1,31 @@
+Log file created at: 2026/08/08 14:16:00
+Running on machine: ubuntu
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W0808 14:16:00.810215  6158 yaml_helper.hpp:75] Key not found: redundancy, returning default: false
+W0808 14:16:00.812606  6158 yaml_helper.hpp:75] Key not found: vel_process_cov, returning default: 20
+W0808 14:16:00.813382  6158 yaml_helper.hpp:75] Key not found: imu_acc_process_cov, returning default: 500
+W0808 14:16:00.814030  6158 yaml_helper.hpp:75] Key not found: imu_gyr_process_cov, returning default: 1000
+W0808 14:16:00.814689  6158 yaml_helper.hpp:75] Key not found: acc_bias_process_cov, returning default: 0.001
+W0808 14:16:00.815325  6158 yaml_helper.hpp:75] Key not found: gyr_bias_process_cov, returning default: 0.001
+W0808 14:16:00.817164  6158 yaml_helper.hpp:75] Key not found: two_step_lidar_eskf, returning default: true
+W0808 14:16:00.818360  6158 yaml_helper.hpp:75] Key not found: use_state_covariance_for_lidar_points, returning default: true
+W0808 14:16:00.821933  6158 yaml_helper.hpp:75] Key not found: ndt_jitter, returning default: 1e-06
+W0808 14:16:00.821962  6158 yaml_helper.hpp:75] Key not found: ndt_eigenvalue_regularization, returning default: true
+W0808 14:16:00.821978  6158 yaml_helper.hpp:75] Key not found: ndt_min_eigenvalue, returning default: 1e-06
+W0808 14:16:00.821995  6158 yaml_helper.hpp:75] Key not found: ndt_max_condition, returning default: 1000
+W0808 14:16:00.822122  6158 yaml_helper.hpp:75] Key not found: localization_enable, returning default: false
+W0808 14:16:00.822791  6158 yaml_helper.hpp:75] Key not found: submap_idle_finish_timeout, returning default: 1
+W0808 14:16:00.822815  6158 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+W0808 14:16:00.837872  6158 yaml_helper.hpp:75] Key not found: factor_graph_max_iterations, returning default: 100
+W0808 14:16:00.838765  6158 yaml_helper.hpp:75] Key not found: odom_near_trans_sigma, returning default: 0.1
+W0808 14:16:00.839450  6158 yaml_helper.hpp:75] Key not found: odom_near_rot_sigma_deg, returning default: 5
+W0808 14:16:00.839681  6158 yaml_helper.hpp:75] Key not found: odom_next_trans_sigma_multiplier, returning default: 2
+W0808 14:16:00.839711  6158 yaml_helper.hpp:75] Key not found: odom_next_rot_sigma_multiplier, returning default: 2
+W0808 14:16:00.839732  6158 yaml_helper.hpp:75] Key not found: loopclosure_trans_sigma_multiplier, returning default: 10
+W0808 14:16:00.839748  6158 yaml_helper.hpp:75] Key not found: loopclosure_rot_sigma_multiplier, returning default: 4
+W0808 14:16:00.839763  6158 yaml_helper.hpp:75] Key not found: loopclosure_loss_scale, returning default: 3
+W0808 14:16:00.840417  6158 yaml_helper.hpp:75] Key not found: loop_icp_inlier_dist_threshold, returning default: 0.5
+W0808 14:16:00.840463  6158 yaml_helper.hpp:75] Key not found: loop_icp_num_threads, returning default: 2
+W0808 14:16:00.840533  6158 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+W0808 14:16:00.840951  6158 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+E0808 14:16:05.103379  6158 slam_result_saver.cc:212] [保存] SLAM 结果导出失败: No frontend frame records found

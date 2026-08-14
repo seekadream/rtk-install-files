@@ -1,0 +1,51 @@
+Log file created at: 2026/08/08 14:26:23
+Running on machine: ubuntu
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0808 14:26:23.044859  7051 glog_utils.hpp:139] No old log files to prune (keep per level = 20).
+I0808 14:26:23.045214  7051 ros_interface.cc:40] [接口] ROS2 接口初始化中...
+I0808 14:26:23.048652  7051 yaml_helper.hpp:64] YAML Key:  lidar_topic = /livox/lidar
+I0808 14:26:23.049331  7051 yaml_helper.hpp:64] YAML Key:  sensor_type = LIO
+W0808 14:26:23.049738  7051 yaml_helper.hpp:75] Key not found: redundancy, returning default: false
+I0808 14:26:23.050758  7051 yaml_helper.hpp:64] YAML Key:  imu_topic = /livox/imu
+I0808 14:26:23.051676  7051 yaml_helper.hpp:64] YAML Key:  sensor_type = LIO
+I0808 14:26:23.051973  7051 KILO.cc:63] [前端] 传感器模式 = LIO
+W0808 14:26:23.052259  7051 yaml_helper.hpp:75] Key not found: vel_process_cov, returning default: 20
+W0808 14:26:23.052946  7051 yaml_helper.hpp:75] Key not found: imu_acc_process_cov, returning default: 500
+W0808 14:26:23.053594  7051 yaml_helper.hpp:75] Key not found: imu_gyr_process_cov, returning default: 1000
+W0808 14:26:23.054222  7051 yaml_helper.hpp:75] Key not found: acc_bias_process_cov, returning default: 0.001
+W0808 14:26:23.054862  7051 yaml_helper.hpp:75] Key not found: gyr_bias_process_cov, returning default: 0.001
+I0808 14:26:23.055522  7051 yaml_helper.hpp:64] YAML Key:  imu_acc_meas_noise = 0.1
+I0808 14:26:23.055806  7051 yaml_helper.hpp:64] YAML Key:  imu_gyr_meas_noise = 0.01
+I0808 14:26:23.056092  7051 yaml_helper.hpp:80] YAML Key: p2plane_kernel_threshold = 3
+I0808 14:26:23.056371  7051 yaml_helper.hpp:80] YAML Key: ndt_kernel_threshold = 5
+W0808 14:26:23.056650  7051 yaml_helper.hpp:75] Key not found: two_step_lidar_eskf, returning default: true
+I0808 14:26:23.057282  7051 yaml_helper.hpp:80] YAML Key: p2plane_enable = true
+I0808 14:26:23.057554  7051 yaml_helper.hpp:80] YAML Key: ndt_enable = true
+W0808 14:26:23.057822  7051 yaml_helper.hpp:75] Key not found: use_state_covariance_for_lidar_points, returning default: true
+I0808 14:26:23.058449  7051 yaml_helper.hpp:80] YAML Key: ieskf_max_iterations = 3
+I0808 14:26:23.058764  7051 yaml_helper.hpp:80] YAML Key: gravity = 9.81
+I0808 14:26:23.059038  7051 yaml_helper.hpp:80] YAML Key: init_type = 2
+I0808 14:26:23.059314  7051 yaml_helper.hpp:64] YAML Key:  dept_err = 0.04
+I0808 14:26:23.059594  7051 yaml_helper.hpp:64] YAML Key:  beam_err = 0.1
+I0808 14:26:23.059871  7051 yaml_helper.hpp:64] YAML Key:  voxel_size = 0.5
+I0808 14:26:23.060153  7051 yaml_helper.hpp:80] YAML Key: capacity = 300000
+I0808 14:26:23.060426  7051 yaml_helper.hpp:80] YAML Key: nearby_type = 0
+I0808 14:26:23.060691  7051 yaml_helper.hpp:80] YAML Key: voxel_max_num = 50
+I0808 14:26:23.060972  7051 yaml_helper.hpp:80] YAML Key: planar_ratio = 0.1
+I0808 14:26:23.061251  7051 yaml_helper.hpp:80] YAML Key: planar_thickness = 0.1
+I0808 14:26:23.061276  7051 yaml_helper.hpp:80] YAML Key: ndt_min_points = 5
+W0808 14:26:23.061290  7051 yaml_helper.hpp:75] Key not found: ndt_jitter, returning default: 1e-06
+W0808 14:26:23.061316  7051 yaml_helper.hpp:75] Key not found: ndt_eigenvalue_regularization, returning default: true
+W0808 14:26:23.061331  7051 yaml_helper.hpp:75] Key not found: ndt_min_eigenvalue, returning default: 1e-06
+W0808 14:26:23.061347  7051 yaml_helper.hpp:75] Key not found: ndt_max_condition, returning default: 1000
+I0808 14:26:23.061410  7051 yaml_helper.hpp:64] YAML Key:  extrinsic_T = [-0.011, -0.02329, 0.04412]
+I0808 14:26:23.061432  7051 yaml_helper.hpp:64] YAML Key:  extrinsic_R = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+I0808 14:26:23.061452  7051 yaml_helper.hpp:80] YAML Key: z_meas_noise = 0.05
+I0808 14:26:23.061462  7051 yaml_helper.hpp:64] YAML Key:  voxel_grid_resolution = 0.5
+I0808 14:26:23.061470  7051 yaml_helper.hpp:80] YAML Key: voxel_grid_mode = 1
+I0808 14:26:23.061478  7051 yaml_helper.hpp:80] YAML Key: voxel_grid_target_num = 3000
+I0808 14:26:23.061486  7051 yaml_helper.hpp:80] YAML Key: voxel_grid_overshoot = 1.5
+W0808 14:26:23.061496  7051 yaml_helper.hpp:75] Key not found: localization_enable, returning default: false
+I0808 14:26:23.062078  7051 yaml_helper.hpp:80] YAML Key: kf_trans_threshold = 0.3
+I0808 14:26:23.062095  7051 yaml_helper.hpp:80] YAML Key: kf_degree_threshold = 10
+I0808 14:26:2

@@ -1,0 +1,4 @@
+Log file created at: 2026/08/08 14:16:05
+Running on machine: ubuntu
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+E0808 14:16:05.103379  6158 slam_result_saver.cc:212] [保存] SLAM 结果导出失败: No frontend frame records found

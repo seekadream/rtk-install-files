@@ -1,0 +1,8 @@
+setup.py
+rviz_2d_overlay_msgs/__init__.py
+rviz_2d_overlay_msgs.egg-info/PKG-INFO
+rviz_2d_overlay_msgs.egg-info/SOURCES.txt
+rviz_2d_overlay_msgs.egg-info/dependency_links.txt
+rviz_2d_overlay_msgs.egg-info/top_level.txt
+rviz_2d_overlay_msgs/msg/__init__.py
+rviz_2d_overlay_msgs/msg/_overlay_text.py

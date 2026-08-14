@@ -1,0 +1,8 @@
+source;share/scancontext/hook/cmake_prefix_path.ps1
+source;share/scancontext/hook/cmake_prefix_path.dsv
+source;share/scancontext/hook/cmake_prefix_path.sh
+source;share/scancontext/local_setup.bash
+source;share/scancontext/local_setup.dsv
+source;share/scancontext/local_setup.ps1
+source;share/scancontext/local_setup.sh
+source;share/scancontext/local_setup.zsh

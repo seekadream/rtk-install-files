@@ -1,0 +1,16 @@
+rel_sc_node:
+  ros__parameters:
+    # 话题
+    pose_topic: "/lio/robo/odom"
+    pose_type: "odometry"          # "pose"（PoseWithCovarianceStamped）或 "odometry"（Odometry）
+    pointcloud_topic: "/livox/lidar"
+
+    # 数据库
+    database_dir: "/home/ros/ins/mid360/scancontext_db/"
+
+    # 触发阈值
+    distance_threshold: 0.95   # 位置变化阈值（米），超过则生成新ScanContext
+    angle_threshold: 20.0      # 角度变化阈值（度），超过则生成新ScanContext
+
+    # 点云完整性检查
+    coverage_threshold: 0.9    # 点云覆盖度阈值，低于此值跳过生成

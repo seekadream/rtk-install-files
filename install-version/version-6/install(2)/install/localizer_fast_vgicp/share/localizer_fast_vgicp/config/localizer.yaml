@@ -1,0 +1,51 @@
+localizer_node:
+  ros__parameters:
+    # 点云和里程计话题
+    cloud_topic: /cloud_registered
+    odom_topic: /lio_odom
+    
+    # 坐标系
+    map_frame: map
+    local_frame: world
+    
+    # 定位更新频率（Hz）
+    update_hz: 1.0
+    
+    # 默认地图路径（启动时自动加载）
+    default_pcd_path: "/home/ros/ins/mid360/map/pcd/GlobalMap.pcd"
+    
+    # 激光点云降采样分辨率（米）
+    scan_resolution: 0.1
+    
+    # VGICP 体素分辨率（米），越小精度越高但速度越慢
+    vgicp_resolution: 0.2
+    
+    # 并行线程数
+    num_threads: 4
+    
+    # 协方差估计邻居数（small_gicp GICP 模式）
+    # 越大精度越高，但点云数量需足够（建议点数 > k_correspondences * 50）
+    # 点云稀少时调小，避免越界崩溃
+    k_correspondences: 10
+    
+    # 是否发布地图点云（调试用，实际运行建议关闭）
+    publish_map_cloud: false
+    
+    # RViz 地图可视化降采样分辨率（米）
+    map_cloud_resolution: 0.7
+    
+    # 配准最大迭代次数
+    max_iteration: 40
+    
+    # 配准成功阈值（fitness score，越小越严格，单位：米）
+    # 重定位时建议放宽到 0.5-1.0，跟踪时可以用 0.3
+    score_thresh: 0.3
+
+    # 跟踪模式严格阈值：score 低于此值才更新 offset，用于减少静止时的抖动
+    # score >= track_score_thresh 且 < score_thresh：配准中等质量，不更新但不算失败
+    # score < track_score_thresh：高质量配准，立即更新 offset
+    track_score_thresh: 0.025
+
+    # 超时强制更新时间（秒）：连续此时间未获得高质量配准时，强制用超时期间最好的结果更新
+    # 防止运动时长时间不更新 offset 导致累积误差
+    force_update_timeout: 10.0

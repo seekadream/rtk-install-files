@@ -1,0 +1,78 @@
+# ============================================================
+# Hybrid LIO 定位模式配置 (Mid360, LIO)
+# 基于先验 PCD 地图定位，无建图/回环后端
+# ============================================================
+
+# Topics
+lidar_topic: /livox/lidar        ## Mid360 标准 PointCloud2
+imu_topic: /livox/imu            ## Mid360 IMU
+
+# Sensor Mode
+sensor_type: LIO                 ## 定位节点仅支持 LIO
+
+# Initialization
+gravity: 9.81                    ## 与建图时的重力配置保持一致
+init_type: 2                     ## 定位模式不使用（初值由上游给定），保留仅为兼容
+
+# Extrinsic: rigid body transform from LiDAR frame to IMU frame (T_I_L)
+extrinsic_T: [ -0.011, -0.02329, 0.04412 ]
+extrinsic_R: [ 1, 0, 0,
+                0, 1, 0,
+                0, 0, 1]
+
+# Lidar Common
+lidar_type: 6                    ## Mid360 PointCloud2: 6
+time_scale: 1                    ## MID360_PC2 模式下不使用（时间戳字段已是秒）
+min_range: 0.7                   ## 有效点最小距离 [m]
+max_range: 150.0                 ## 有效点最大距离 [m]（点云实测最远60m，此值≥60即可，不起截断作用）
+filter_num: 1
+voxel_grid_resolution: 0.5       ## 体素降采样分辨率 [m]
+voxel_grid_mode: 1               ## 0: 中位数代表, 1: 每体素随机采样
+voxel_grid_target_num: 3000      ## 体素降采样目标点数
+voxel_grid_overshoot: 1.5
+
+# Voxel Map (必须与建图配置一致，否则匹配不上)
+ndt_enable: true
+p2plane_enable: true
+voxel_size: 0.5
+beam_err: 0.1
+dept_err: 0.04
+voxel_max_num: 100               ## [调优] 原50; 稀疏区每体素多用点拟合平面/NDT更稳
+planar_ratio: 0.1
+planar_thickness: 0.1
+nearby_type: 1                   ## [调优] 原0(CENTER); 1=NEARBY6, 关联半径0.5m→1m, 稀疏地图区收益最大
+capacity: 1500000                ## 必须大于先验图体素总数，防止LRU淘汰远处地图
+ndt_min_points: 5
+
+# ---------------- 定位模式 ----------------
+localization_enable: true
+prior_map_path: "/home/ros/ins/mid360/map/pcd/GlobalMap.pcd"  ## 先验图PCD（世界系）
+initial_pose_topic: "/reloc_initialpose"               ## 上游初始位姿话题（PoseWithCovarianceStamped）
+init_pos_std: 0.3                ## [m] 初始位姿位置标准差（上游初值越差设越大）
+init_rot_std_deg: 10.0           ## [deg] 初始位姿姿态标准差
+imu_acc_norm: 0.97               ## [调优] Mid360实测模长≈0.97~0.99g, 按实测值消除重力尺度偏置；JT128(m/s²)为 9.81
+min_success_points: 500          ## 每帧最少有效匹配点数（低于则计为退化帧）
+degraded_enter_frames: 10        ## [调优] 原3; 缓解内点阈值附近的DEGRADED抖动
+lost_timeout_frames: 100         ## [调优] 原50; 连续退化N帧触发 LOST（复位等待新初值），100帧=10秒@10Hz
+
+# ---------------- 上游重定位联动 ----------------
+reloc_trigger_topic: "/relocalization"   ## 触发上游 NDT 重定位的话题（std_msgs/Empty）
+reloc_trigger_on_start: true             ## 启动准备完成（先验图加载完毕）后自动触发一次
+reloc_retrigger_sec: 60                  ## [s] LOST 后每隔该周期重触发一次上游重定位
+
+# Z 轴容差（2D 地面机器人: 超出此范围时截断 Z 漂移）
+z_meas_noise: 1000               ## [m] Z 容差窗口, 正常地面起伏约 0.05m, 设为 1000 关闭（坡地必须关闭）
+
+# Eskf cov/noise
+two_step_lidar_eskf: true        ## 两步ESKF（雷达更新两次）
+ieskf_max_iterations: 3
+imu_acc_meas_noise: 0.1
+imu_gyr_meas_noise: 0.01
+p2plane_kernel_threshold: 3.0
+ndt_kernel_threshold: 5.0
+
+# 可视化发布开关
+pub_cloud_enable: true           ## /cloud_registered
+pub_path_enable: true            ## /path
+pub_prior_map_enable: true       ## /prior_map（rviz显示先验图，降采样发布）
+prior_map_pub_leaf: 3.0          ## [m] 先验图发布降采样分辨率

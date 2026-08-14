@@ -1,0 +1,66 @@
+/**:
+    ros__parameters:
+      score_threshold: 0.13                # 精配准命中阈值（fitness < 该值判定匹配成功）
+      ndt_resolution: 1.0                  # 精配准 NDT 体素分辨率（米），越小越精细但越慢
+      ndt_step_size: 0.1                   # NDT 牛顿优化搜索步长（米）
+      ndt_num_threads: 4                   # NDT 并行计算线程数（0=使用系统最大线程）
+      ndt_max_iterations: 20               # 精配准 NDT 单次最大迭代次数
+      transform_epsilon: 0.01              # NDT 收敛判据（相邻两次变换差小于该值即收敛）
+      voxel_leaf_size: 0.2                 # 输入点云与精细地图的降采样体素尺寸（米）
+      coarse_map_voxel_size: 0.6           # 粗地图体素尺寸（应大于 voxel_leaf_size，用于快速粗搜索）
+      scan_max_range: 60.0                 # 点云有效距离上限（米），超出该范围的点被剔除
+      scan_min_range: 1.0                  # 点云有效距离下限（米），近于该范围的点被剔除
+      use_pcd_map: true                    # 是否从 PCD 文件加载地图（false 则订阅地图话题）
+      map_path: "/home/ros/ins/mid360/map/pcd/GlobalMap.pcd"   # PCD 地图文件绝对路径
+
+      cloud_topic: "/livox/lidar"           # 雷达点云话题名（PointCloud2格式）
+
+      imu_topic: "/livox/imu"  # IMU话题（空=关闭重力先验，退化为纯yaw搜索）
+      reloc_accumulate_frames: 3             # 静止累积点云帧数（降噪）
+      imu_accumulate_time: 1.0               # IMU 累积窗口（秒），用于重力方向与静止判定
+      stationary_gyro_threshold: 0.05        # 静止判定：角速度模长上限 [rad/s]
+      stationary_acc_std_threshold: 0.3      # 静止判定：加速度标准差上限 [m/s^2]
+
+      publish_cloud: false                  # 是否发布粗地图点云（true=发布到 ndt_coarse_map，false=不发布）
+
+      # 重定位搜索参数（以 initialpose 给定位置为中心）
+      reloc_xy_range: 5.0                  # 平移搜索范围（位置误差 3-5m + 余量）
+      reloc_max_attempts: 30               # 平移四叉树最大配准次数上限
+      reloc_yaw_steps: 36                  # 均匀暴力兜底步数 (36=每10°一步)，仅 reloc_use_adaptive_search=false 时生效
+
+      # 自适应分层搜索参数（推荐，朝向先验误差 ±90° 内命中率高）
+      reloc_use_adaptive_search: true      # 启用自适应分层搜索
+      reloc_yaw_prior_range: 90.0          # 第一层：以先验朝向为中心的搜索窗口（度）
+      reloc_yaw_prior_steps: 9             # 第一层：窗口内粗扫采样数
+      reloc_coarse_resolution: 2.0         # 粗搜索 NDT 分辨率（米）
+      reloc_coarse_iterations: 8           # 粗搜索 NDT 迭代次数
+      reloc_coarse_score_threshold: 0.12    # 粗阶段命中阈值(<0.1 直接输出结果)
+      reloc_fine_yaw_steps: 5              # 精化阶段：角度采样数
+      reloc_fine_yaw_range: 20.0           # 精化阶段：搜索范围（度）
+
+      # ---------- z 轴处理（地面高度表 + z 向搜索） ----------
+      ground_z_est_enable: true            # z 种子用地图地面估计（替代触发位姿的 z）
+      ground_cell_size: 1.0                # 地面高度表栅格尺寸（米）
+      ground_query_radius: 6.0             # 地面查询初始半径（米）
+      ground_query_max_radius: 12.0        # 地面查询最大半径（有效栅格不足时逐步扩大）
+      ground_min_cells: 20                 # 查询有效所需最少栅格数
+      lidar_height_above_ground: 0.5       # 雷达/IMU 离地安装高度（米），按实际安装量取
+      z_search_enable: true                # x-y 搜索后执行 z 向扫描
+      z_search_range: 2.5                  # z 扫描半径（±米），覆盖地面估计误差
+      z_search_step: 0.5                   # z 扫描步长（米）
+      reloc_require_stationary: true       # 非静止时拒绝重定位（累积点云拖影会毁配准）
+
+      # ---------- 重定位触发与种子模式 ----------
+      reloc_trigger_topic: "/relocalization"  # 触发话题（std_msgs/Empty）
+      reloc_seed_mode: "gps"              # yaml=固定初始位置 / gps=RTK 转换
+      init_seed_x: 0.0                     # yaml 模式固定种子位置（地图系，米）
+      init_seed_y: 0.0
+      init_seed_z: 0.0                     # z 兜底值（地面高度估计失败时用；正常被地面估计覆盖）
+      init_seed_yaw_deg: 0.0               # 朝向先验（度），init_seed_yaw_valid=true 时生效
+      init_seed_yaw_valid: false           # 起点朝向固定时设 true 可收窄 yaw 搜索窗口
+
+      # ---------- GPS 种子（reloc_seed_mode: "gps" 时生效） ----------
+      gps_fix_topic: "/gps/fix"            # RTK fix 话题
+      enu_to_map_yaml: "/home/ros/ins/mid360/map/leg/map_from_enu.yaml"  # 离线标定转换（空=关闭 GPS 种子）
+      gps_max_age: 2.0                     # 最新 fix 允许的最大时延（秒）
+      gps_min_status: 0                    # NavSatFix status 下限

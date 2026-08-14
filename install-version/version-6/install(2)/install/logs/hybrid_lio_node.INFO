@@ -1,0 +1,112 @@
+Log file created at: 2026/08/08 14:16:00
+Running on machine: ubuntu
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0808 14:16:00.805413  6158 glog_utils.hpp:139] No old log files to prune (keep per level = 20).
+I0808 14:16:00.805689  6158 ros_interface.cc:40] [接口] ROS2 接口初始化中...
+I0808 14:16:00.809259  6158 yaml_helper.hpp:64] YAML Key:  lidar_topic = /livox/lidar
+I0808 14:16:00.809880  6158 yaml_helper.hpp:64] YAML Key:  sensor_type = LIO
+W0808 14:16:00.810215  6158 yaml_helper.hpp:75] Key not found: redundancy, returning default: false
+I0808 14:16:00.811146  6158 yaml_helper.hpp:64] YAML Key:  imu_topic = /livox/imu
+I0808 14:16:00.812007  6158 yaml_helper.hpp:64] YAML Key:  sensor_type = LIO
+I0808 14:16:00.812309  6158 KILO.cc:63] [前端] 传感器模式 = LIO
+W0808 14:16:00.812606  6158 yaml_helper.hpp:75] Key not found: vel_process_cov, returning default: 20
+W0808 14:16:00.813382  6158 yaml_helper.hpp:75] Key not found: imu_acc_process_cov, returning default: 500
+W0808 14:16:00.814030  6158 yaml_helper.hpp:75] Key not found: imu_gyr_process_cov, returning default: 1000
+W0808 14:16:00.814689  6158 yaml_helper.hpp:75] Key not found: acc_bias_process_cov, returning default: 0.001
+W0808 14:16:00.815325  6158 yaml_helper.hpp:75] Key not found: gyr_bias_process_cov, returning default: 0.001
+I0808 14:16:00.815994  6158 yaml_helper.hpp:64] YAML Key:  imu_acc_meas_noise = 0.1
+I0808 14:16:00.816285  6158 yaml_helper.hpp:64] YAML Key:  imu_gyr_meas_noise = 0.01
+I0808 14:16:00.816576  6158 yaml_helper.hpp:80] YAML Key: p2plane_kernel_threshold = 3
+I0808 14:16:00.816867  6158 yaml_helper.hpp:80] YAML Key: ndt_kernel_threshold = 5
+W0808 14:16:00.817164  6158 yaml_helper.hpp:75] Key not found: two_step_lidar_eskf, returning default: true
+I0808 14:16:00.817804  6158 yaml_helper.hpp:80] YAML Key: p2plane_enable = true
+I0808 14:16:00.818079  6158 yaml_helper.hpp:80] YAML Key: ndt_enable = true
+W0808 14:16:00.818360  6158 yaml_helper.hpp:75] Key not found: use_state_covariance_for_lidar_points, returning default: true
+I0808 14:16:00.819008  6158 yaml_helper.hpp:80] YAML Key: ieskf_max_iterations = 3
+I0808 14:16:00.819310  6158 yaml_helper.hpp:80] YAML Key: gravity = 9.81
+I0808 14:16:00.819590  6158 yaml_helper.hpp:80] YAML Key: init_type = 2
+I0808 14:16:00.819880  6158 yaml_helper.hpp:64] YAML Key:  dept_err = 0.04
+I0808 14:16:00.820168  6158 yaml_helper.hpp:64] YAML Key:  beam_err = 0.1
+I0808 14:16:00.820449  6158 yaml_helper.hpp:64] YAML Key:  voxel_size = 0.5
+I0808 14:16:00.820727  6158 yaml_helper.hpp:80] YAML Key: capacity = 300000
+I0808 14:16:00.821051  6158 yaml_helper.hpp:80] YAML Key: nearby_type = 0
+I0808 14:16:00.821336  6158 yaml_helper.hpp:80] YAML Key: voxel_max_num = 50
+I0808 14:16:00.821611  6158 yaml_helper.hpp:80] YAML Key: planar_ratio = 0.1
+I0808 14:16:00.821895  6158 yaml_helper.hpp:80] YAML Key: planar_thickness = 0.1
+I0808 14:16:00.821920  6158 yaml_helper.hpp:80] YAML Key: ndt_min_points = 5
+W0808 14:16:00.821933  6158 yaml_helper.hpp:75] Key not found: ndt_jitter, returning default: 1e-06
+W0808 14:16:00.821962  6158 yaml_helper.hpp:75] Key not found: ndt_eigenvalue_regularization, returning default: true
+W0808 14:16:00.821978  6158 yaml_helper.hpp:75] Key not found: ndt_min_eigenvalue, returning default: 1e-06
+W0808 14:16:00.821995  6158 yaml_helper.hpp:75] Key not found: ndt_max_condition, returning default: 1000
+I0808 14:16:00.822036  6158 yaml_helper.hpp:64] YAML Key:  extrinsic_T = [-0.011, -0.02329, 0.04412]
+I0808 14:16:00.822057  6158 yaml_helper.hpp:64] YAML Key:  extrinsic_R = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+I0808 14:16:00.822077  6158 yaml_helper.hpp:80] YAML Key: z_meas_noise = 0.2
+I0808 14:16:00.822088  6158 yaml_helper.hpp:64] YAML Key:  voxel_grid_resolution = 0.5
+I0808 14:16:00.822096  6158 yaml_helper.hpp:80] YAML Key: voxel_grid_mode = 1
+I0808 14:16:00.822104  6158 yaml_helper.hpp:80] YAML Key: voxel_grid_target_num = 3000
+I0808 14:16:00.822113  6158 yaml_helper.hpp:80] YAML Key: voxel_grid_overshoot = 1.5
+W0808 14:16:00.822122  6158 yaml_helper.hpp:75] Key not found: localization_enable, returning default: false
+I0808 14:16:00.822712  6158 yaml_helper.hpp:80] YAML Key: kf_trans_threshold = 0.3
+I0808 14:16:00.822729  6158 yaml_helper.hpp:80] YAML Key: kf_degree_threshold = 10
+I0808 14:16:00.822742  6158 yaml_helper.hpp:80] YAML Key: kf_max_num_submap = 20
+I0808 14:16:00.822779  6158 yaml_helper.hpp:80] YAML Key: kf_max_dist_submap = 5
+W0808 14:16:00.822791  6158 yaml_helper.hpp:75] Key not found: submap_idle_finish_timeout, returning default: 1
+I0808 14:16:00.822805  6158 yaml_helper.hpp:80] YAML Key: result_dir = /home/ict01/sam_slam/map/pcd/output
+W0808 14:16:00.822815  6158 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+W0808 14:16:00.837872  6158 yaml_helper.hpp:75] Key not found: factor_graph_max_iterations, returning default: 100
+W0808 14:16:00.838765  6158 yaml_helper.hpp:75] Key not found: odom_near_trans_sigma, returning default: 0.1
+W0808 14:16:00.839450  6158 yaml_helper.hpp:75] Key not found: odom_near_rot_sigma_deg, returning default: 5
+W0808 14:16:00.839681  6158 yaml_helper.hpp:75] Key not found: odom_next_trans_sigma_multiplier, returning default: 2
+W0808 14:16:00.839711  6158 yaml_helper.hpp:75] Key not found: odom_next_rot_sigma_multiplier, returning default: 2
+W0808 14:16:00.839732  6158 yaml_helper.hpp:75] Key not found: loopclosure_trans_sigma_multiplier, returning default: 10
+W0808 14:16:00.839748  6158 yaml_helper.hpp:75] Key not found: loopclosure_rot_sigma_multiplier, returning default: 4
+W0808 14:16:00.839763  6158 yaml_helper.hpp:75] Key not found: loopclosure_loss_scale, returning default: 3
+I0808 14:16:00.839772  6158 factor_graph.cc:38] [因子图] 因子图已构建
+I0808 14:16:00.839820  6158 yaml_helper.hpp:80] YAML Key: loop_closure_enable = true
+I0808 14:16:00.840374  6158 yaml_helper.hpp:80] YAML Key: loop_search_radius = 10
+I0808 14:16:00.840394  6158 yaml_helper.hpp:80] YAML Key: loop_min_id_separation = 50
+I0808 14:16:00.840406  6158 yaml_helper.hpp:80] YAML Key: loop_icp_max_corr_dist = 4
+W0808 14:16:00.840417  6158 yaml_helper.hpp:75] Key not found: loop_icp_inlier_dist_threshold, returning default: 0.5
+I0808 14:16:00.840440  6158 yaml_helper.hpp:80] YAML Key: loop_icp_max_iterations = 20
+I0808 14:16:00.840453  6158 yaml_helper.hpp:80] YAML Key: loop_icp_fitness_threshold = 0.7
+W0808 14:16:00.840463  6158 yaml_helper.hpp:75] Key not found: loop_icp_num_threads, returning default: 2
+I0808 14:16:00.840479  6158 yaml_helper.hpp:80] YAML Key: loop_verify_max_attempts = 1
+I0808 14:16:00.840492  6158 yaml_helper.hpp:80] YAML Key: loop_kiss_matcher_enabled = false
+I0808 14:16:00.840503  6158 yaml_helper.hpp:80] YAML Key: loop_kiss_inliers_threshold = 40
+I0808 14:16:00.840513  6158 yaml_helper.hpp:80] YAML Key: loop_kiss_refine_min_id_gap = 100
+I0808 14:16:00.840524  6158 yaml_helper.hpp:80] YAML Key: loop_kiss_use_quatro = true
+W0808 14:16:00.840533  6158 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+I0808 14:16:00.840543  6158 yaml_helper.hpp:80] YAML Key: result_dir = /home/ict01/sam_slam/map/pcd/output
+I0808 14:16:00.840852  6158 yaml_helper.hpp:80] YAML Key: min_range = 0.7
+I0808 14:16:00.840869  6158 yaml_helper.hpp:80] YAML Key: max_range = 150
+I0808 14:16:00.840880  6158 yaml_helper.hpp:80] YAML Key: filter_num = 1
+I0808 14:16:00.840888  6158 yaml_helper.hpp:64] YAML Key:  time_scale = 1
+I0808 14:16:00.840895  6158 yaml_helper.hpp:64] YAML Key:  lidar_type = 6
+I0808 14:16:00.840900  6158 lidar_processing.cc:5] [预处理] LiDAR 预处理模块初始化完成，类型=6 最小距离=0.7m 最大距离=150m
+I0808 14:16:00.840907  6158 yaml_helper.hpp:80] YAML Key: auto_save_map = true
+I0808 14:16:00.840911  6158 yaml_helper.hpp:80] YAML Key: auto_save_map_path = /home/ict01/sam_slam/map/pcd/leg
+I0808 14:16:00.840919  6158 yaml_helper.hpp:80] YAML Key: result_dir = /home/ict01/sam_slam/map/pcd/output
+W0808 14:16:00.840951  6158 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+I0808 14:16:00.840976  6158 ros_interface.cc:102] [接口] 自动保存已启用，退出时将导出到: /home/ict01/sam_slam/map/pcd/leg
+I0808 14:16:00.840988  6158 yaml_helper.hpp:80] YAML Key: pub_cloud_enable = true
+I0808 14:16:00.840999  6158 yaml_helper.hpp:80] YAML Key: pub_path_enable = true
+I0808 14:16:00.841034  6158 yaml_helper.hpp:80] YAML Key: pub_viz_enable = true
+I0808 14:16:00.850587  6183 ros_interface.cc:188] [接口] LiDAR 数据接收线程启动
+I0808 14:16:00.956379  6184 ros_interface.cc:193] IMU Loop Begin
+I0808 14:16:01.056722  6158 hybrid_lio_node_ros2.cc:50] [节点] Leg KILO 建图节点启动
+I0808 14:16:05.056530  6158 ros_interface.cc:242] Lidar thread stopped
+I0808 14:16:05.056603  6158 ros_interface.cc:246] IMU thread stopped
+I0808 14:16:05.066337  6158 ros_interface.cc:274] Backend stopped
+I0808 14:16:05.066402  6158 ros_interface.cc:532] [保存] 节点退出，开始自动导出 SLAM 结果...
+I0808 14:16:05.066418  6158 slam_result_saver.cc:197] [保存] 开始导出 SLAM 结果到: /home/ict01/sam_slam/map/pcd/leg
+I0808 14:16:05.079960  6158 yaml_helper.hpp:64] YAML Key:  extrinsic_T = [-0.011, -0.02329, 0.04412]
+I0808 14:16:05.080049  6158 yaml_helper.hpp:64] YAML Key:  extrinsic_R = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+E0808 14:16:05.103379  6158 slam_result_saver.cc:212] [保存] SLAM 结果导出失败: No frontend frame records found
+I0808 14:16:05.103801  6158 ros_interface.cc:45] [接口] ROS2 接口正在销毁...
+I0808 14:16:05.103823  6158 backend.cc:41] [后端] 后端已销毁
+I0808 14:16:05.103832  6158 factor_graph.cc:41] [因子图] 因子图已销毁
+I0808 14:16:05.103856  6158 lidar_processing.cc:12] [预处理] LiDAR 预处理模块已销毁
+I0808 14:16:05.105989  6158 hybrid_lio_node_ros2.cc:67] [节点] ROS 接口已销毁
+I0808 14:16:05.106020  6158 hybrid_lio_node_ros2.cc:68] [节点] Leg KILO 建图节点退出
+I0808 14:16:05.106029  6158 timer_utils.hpp:66] ===== Every Component Average Time =====
+I0808 14:16:05.106034  6158 timer_utils.hpp:72] ======================================

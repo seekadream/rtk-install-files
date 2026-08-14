@@ -1,0 +1,34 @@
+Log file created at: 2026/08/08 14:12:47
+Running on machine: ubuntu
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W0808 14:12:47.468432  5989 yaml_helper.hpp:75] Key not found: redundancy, returning default: false
+W0808 14:12:47.469307  5989 yaml_helper.hpp:75] Key not found: vel_process_cov, returning default: 20
+W0808 14:12:47.469352  5989 yaml_helper.hpp:75] Key not found: imu_acc_process_cov, returning default: 500
+W0808 14:12:47.469372  5989 yaml_helper.hpp:75] Key not found: imu_gyr_process_cov, returning default: 1000
+W0808 14:12:47.469388  5989 yaml_helper.hpp:75] Key not found: acc_bias_process_cov, returning default: 0.001
+W0808 14:12:47.469404  5989 yaml_helper.hpp:75] Key not found: gyr_bias_process_cov, returning default: 0.001
+W0808 14:12:47.469506  5989 yaml_helper.hpp:75] Key not found: two_step_lidar_eskf, returning default: true
+W0808 14:12:47.469542  5989 yaml_helper.hpp:75] Key not found: use_state_covariance_for_lidar_points, returning default: true
+W0808 14:12:47.469739  5989 yaml_helper.hpp:75] Key not found: ndt_jitter, returning default: 1e-06
+W0808 14:12:47.469758  5989 yaml_helper.hpp:75] Key not found: ndt_eigenvalue_regularization, returning default: true
+W0808 14:12:47.469771  5989 yaml_helper.hpp:75] Key not found: ndt_min_eigenvalue, returning default: 1e-06
+W0808 14:12:47.469787  5989 yaml_helper.hpp:75] Key not found: ndt_max_condition, returning default: 1000
+W0808 14:12:47.469939  5989 yaml_helper.hpp:75] Key not found: localization_enable, returning default: false
+W0808 14:12:47.470568  5989 yaml_helper.hpp:75] Key not found: submap_idle_finish_timeout, returning default: 1
+W0808 14:12:47.470593  5989 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+W0808 14:12:47.474318  5989 yaml_helper.hpp:75] Key not found: factor_graph_max_iterations, returning default: 100
+W0808 14:12:47.474388  5989 yaml_helper.hpp:75] Key not found: odom_near_trans_sigma, returning default: 0.1
+W0808 14:12:47.474417  5989 yaml_helper.hpp:75] Key not found: odom_near_rot_sigma_deg, returning default: 5
+W0808 14:12:47.474433  5989 yaml_helper.hpp:75] Key not found: odom_next_trans_sigma_multiplier, returning default: 2
+W0808 14:12:47.474447  5989 yaml_helper.hpp:75] Key not found: odom_next_rot_sigma_multiplier, returning default: 2
+W0808 14:12:47.474462  5989 yaml_helper.hpp:75] Key not found: loopclosure_trans_sigma_multiplier, returning default: 10
+W0808 14:12:47.474476  5989 yaml_helper.hpp:75] Key not found: loopclosure_rot_sigma_multiplier, returning default: 4
+W0808 14:12:47.474490  5989 yaml_helper.hpp:75] Key not found: loopclosure_loss_scale, returning default: 3
+W0808 14:12:47.475148  5989 yaml_helper.hpp:75] Key not found: loop_icp_inlier_dist_threshold, returning default: 0.5
+W0808 14:12:47.475195  5989 yaml_helper.hpp:75] Key not found: loop_icp_num_threads, returning default: 2
+W0808 14:12:47.475267  5989 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+W0808 14:12:47.475760  5989 yaml_helper.hpp:75] Key not found: temp_result_save_folder, returning default: temp
+W0808 14:14:25.581732  5989 yaml_helper.hpp:75] Key not found: odom_near_factor_weight, returning default: 30
+W0808 14:14:25.581828  5989 yaml_helper.hpp:75] Key not found: odom_next_factor_weight, returning default: 15
+W0808 14:14:25.581851  5989 yaml_helper.hpp:75] Key not found: loopclosure_factor_weight, returning default: 50
+W0808 14:14:25.581868  5989 yaml_helper.hpp:75] Key not found: loopclosure_loss_scale, returning default: 5
